@@ -1,218 +1,286 @@
+
 <!DOCTYPE html>
 <html lang="cs">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Falcon Tactical Group</title>
+<title>Ozbrojené síly Ruské federace</title>
 
 <style>
-
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'Segoe UI',sans-serif;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
 }
 
-html{
-    scroll-behavior:smooth;
+html {
+    scroll-behavior: smooth;
 }
 
-body{
-    background:#050505;
-    color:white;
-    overflow-x:hidden;
+body {
+    background: #05070c;
+    color: white;
+    overflow-x: hidden;
 }
 
-/* BACKGROUND */
-
-body::before{
-    content:"";
-    position:fixed;
-    width:100%;
-    height:100%;
-    z-index:-1;
-
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
     background:
-    radial-gradient(circle at 20% 20%, rgba(255,0,0,.20), transparent 30%),
-    radial-gradient(circle at 80% 30%, rgba(255,0,0,.15), transparent 25%),
-    radial-gradient(circle at 50% 80%, rgba(255,0,0,.20), transparent 35%);
-
-    animation:pulse 8s infinite alternate;
+        radial-gradient(circle at 15% 20%, rgba(255,255,255,.13), transparent 30%),
+        radial-gradient(circle at 50% 40%, rgba(0,90,190,.20), transparent 35%),
+        radial-gradient(circle at 85% 75%, rgba(210,0,40,.18), transparent 35%);
+    animation: pulse 8s infinite alternate;
 }
 
-@keyframes pulse{
-    0%{
-        filter:blur(20px);
-        transform:scale(1);
+@keyframes pulse {
+    from {
+        filter: blur(20px);
+        transform: scale(1);
     }
-
-    100%{
-        filter:blur(40px);
-        transform:scale(1.05);
+    to {
+        filter: blur(40px);
+        transform: scale(1.05);
     }
 }
 
-header{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
+/* HEADER */
 
-    padding:20px 40px;
-
-    background:rgba(0,0,0,.7);
-    backdrop-filter:blur(10px);
-
-    border-bottom:1px solid rgba(255,0,0,.3);
-
-    box-shadow:0 0 25px rgba(255,0,0,.2);
-
-    position:sticky;
-    top:0;
-    z-index:1000;
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 20px 40px;
+    background: rgba(0,0,0,.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 3px solid transparent;
+    border-image: linear-gradient(90deg,#ffffff,#1685d5,#d71935) 1;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
 }
 
-.logo{
-    font-size:30px;
-    font-weight:700;
-    color:#ff4d4d;
-    text-shadow:0 0 15px red;
+.logo {
+    font-size: 23px;
+    font-weight: 800;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 1px;
 }
 
-nav button{
-    margin-left:10px;
-
-    padding:12px 24px;
-
-    background:rgba(255,0,0,.10);
-
-    color:white;
-
-    border:1px solid rgba(255,0,0,.4);
-
-    border-radius:12px;
-
-    cursor:pointer;
-
-    transition:.3s;
-
-    box-shadow:0 0 10px rgba(255,0,0,.3);
+.logo span {
+    color: #1685d5;
 }
 
-nav button:hover{
-    background:#ff0000;
-    transform:scale(1.05);
-    box-shadow:0 0 20px red;
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
 }
 
-.page{
-    display:none;
-    padding:50px 40px;
+nav button {
+    padding: 12px 22px;
+    background: rgba(15,35,65,.7);
+    color: white;
+    border: 1px solid #1685d5;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: .3s;
 }
 
-.active{
-    display:block;
+nav button:hover {
+    background: linear-gradient(90deg,#ffffff,#1685d5,#d71935);
+    color: #080808;
+    transform: translateY(-3px);
 }
 
-.hero{
-    text-align:center;
-    padding:80px 20px;
+/* PAGES */
+
+.page {
+    display: none;
+    padding: 50px 40px;
+    min-height: 75vh;
 }
 
-.hero h1{
-    font-size:60px;
-    color:#ff4d4d;
-    text-shadow:0 0 25px red;
-    margin-bottom:20px;
+.active {
+    display: block;
 }
 
-.hero p{
-    max-width:900px;
-    margin:auto;
-    font-size:20px;
-    line-height:1.8;
-    color:#e0e0e0;
+/* HERO */
+
+.hero {
+    text-align: center;
+    padding: 100px 20px;
 }
 
-.section-title{
-    text-align:center;
-    margin:50px 0;
-    font-size:40px;
-    color:#ff4d4d;
-    text-shadow:0 0 15px red;
+.hero h1 {
+    font-size: 52px;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 0 0 20px rgba(22,133,213,.4);
+    margin-bottom: 25px;
 }
 
-.members-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-    gap:25px;
+.hero h1 span {
+    background: linear-gradient(90deg,#ffffff,#1685d5,#d71935);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
 }
 
-.member-card{
-    background:rgba(20,5,5,.85);
-
-    border:1px solid rgba(255,0,0,.35);
-
-    border-radius:18px;
-
-    padding:25px;
-
-    backdrop-filter:blur(8px);
-
-    transition:.3s;
-
-    box-shadow:0 0 15px rgba(255,0,0,.15);
+.hero p {
+    max-width: 950px;
+    margin: auto;
+    font-size: 18px;
+    line-height: 1.9;
+    color: #cbd2df;
 }
 
-.member-card:hover{
-    transform:translateY(-8px);
-    box-shadow:0 0 30px rgba(255,0,0,.45);
+/* SECTION TITLES */
+
+.section-title {
+    text-align: center;
+    margin: 60px 0 35px;
+    font-size: 35px;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 2px;
 }
 
-.member-card h3{
-    color:#ff5c5c;
-    margin-bottom:15px;
+.section-title::after {
+    content: "";
+    display: block;
+    width: 90px;
+    height: 3px;
+    margin: 15px auto 0;
+    background: linear-gradient(90deg,#ffffff,#1685d5,#d71935);
 }
 
-.member-card p{
-    color:#ddd;
-    line-height:1.7;
+/* CARDS */
+
+.members-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+    gap: 25px;
 }
 
-.discord-btn{
-    display:inline-block;
-    margin-top:25px;
-    padding:15px 30px;
-
-    color:white;
-    text-decoration:none;
-
-    border-radius:12px;
-
-    border:1px solid red;
-
-    background:rgba(255,0,0,.15);
-
-    box-shadow:0 0 15px rgba(255,0,0,.4);
-
-    transition:.3s;
+.member-card {
+    background: linear-gradient(145deg,rgba(20,25,38,.95),rgba(5,8,15,.95));
+    border: 1px solid rgba(70,100,150,.35);
+    border-left: 4px solid #ffffff;
+    border-radius: 12px;
+    padding: 28px;
+    transition: .3s;
+    box-shadow: 0 5px 20px rgba(0,0,0,.4);
 }
 
-.discord-btn:hover{
-    background:red;
-    transform:scale(1.05);
+.member-card:nth-child(3n+2) {
+    border-left-color: #1685d5;
 }
 
-footer{
-    text-align:center;
-    padding:25px;
-    margin-top:50px;
-
-    border-top:1px solid rgba(255,0,0,.2);
-
-    color:#ff6666;
+.member-card:nth-child(3n) {
+    border-left-color: #d71935;
 }
 
+.member-card:hover {
+    transform: translateY(-7px);
+    border-color: #1685d5;
+    box-shadow: 0 0 25px rgba(22,133,213,.3);
+}
+
+.member-card h3 {
+    color: #ffffff;
+    margin-bottom: 15px;
+    font-size: 21px;
+}
+
+.member-card p {
+    color: #aeb8ca;
+    line-height: 1.8;
+}
+
+/* DISCORD */
+
+.discord-btn {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 15px 32px;
+    color: white;
+    text-decoration: none;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: 8px;
+    border: 1px solid white;
+    background: linear-gradient(90deg,#ffffff,#1685d5,#d71935);
+    text-shadow: 0 1px 3px black;
+    transition: .3s;
+}
+
+.discord-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(22,133,213,.5);
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    margin-top: 50px;
+    border-top: 3px solid transparent;
+    border-image: linear-gradient(90deg,#ffffff,#1685d5,#d71935) 1;
+    color: #ffffff;
+    font-size: 14px;
+}
+
+/* MOBILE */
+
+@media(max-width:700px) {
+    header {
+        justify-content: center;
+        padding: 18px;
+    }
+
+    .logo {
+        text-align: center;
+        font-size: 19px;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    nav button {
+        padding: 10px 15px;
+    }
+
+    .page {
+        padding: 25px 18px;
+    }
+
+    .hero {
+        padding: 60px 10px;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .section-title {
+        font-size: 27px;
+    }
+}
 </style>
 </head>
 
@@ -220,269 +288,480 @@ footer{
 
 <header>
 
-<div class="logo">Falcon Tactical Group</div>
+<div class="logo">
+    Вооружённые Силы <span>РФ</span>
+</div>
 
 <nav>
-<button onclick="showPage('onas')">O Nás</button>
-<button onclick="showPage('cleni')">Naši Členi</button>
+    <button onclick="showPage('onas')">O Armádě</button>
+    <button onclick="showPage('divize')">Divize</button>
+    <button onclick="showPage('cleni')">Velení a členové</button>
 </nav>
 
 </header>
+
+
+<!-- O ARMÁDĚ -->
 
 <section id="onas" class="page active">
 
 <div class="hero">
 
-<h1>Falcon Tactical Group</h1>
+<h1>Ozbrojené síly <span>Ruské federace</span></h1>
 
 <p>
-Falcon Tactical Group (FTG) je elitní jednotka zaměřená na průzkum, speciální operace a podporu taktických misí. Naším cílem je profesionalita, týmová spolupráce a realistický přístup ke každé operaci. Každý člen prochází výcvikem, který ho připraví na plnění náročných úkolů v jakémkoliv prostředí.
+Ozbrojené síly Ruské federace představují vojenskou organizaci
+zaměřenou na obranu státu, ochranu jeho území a plnění vojenských
+úkolů. Naše RP struktura klade důraz na disciplínu, organizaci,
+vojenskou hierarchii a týmovou spolupráci.
 
-Díky disciplíně, zkušenostem a moderním taktikám dokážeme efektivně získávat zpravodajské informace, podporovat spojenecké síly a úspěšně plnit svěřené mise.
+Každý příslušník prochází základním vojenským výcvikem,
+během kterého se seznamuje s fungováním armády, jejími pravidly
+a povinnostmi. Následně je zařazen do odpovídající složky
+podle svých schopností a zaměření.
+
+Naším cílem je vytvořit organizovanou a realistickou vojenskou
+strukturu v prostředí military roleplay.
 </p>
 
 </div>
+
 
 <h2 class="section-title">Naše Divize</h2>
 
 <div class="members-grid">
 
 <div class="member-card">
-<h3>Ghost Special Force</h3>
+<h3>Спецназ | Specnaz</h3>
 <p>
-Elitní speciální jednotka určená pro tajné operace,
-průzkum, přímé akce a speciální vojenské mise.
+Jednotky zvláštního určení. Specializovaná složka
+zaměřená na náročné vojenské úkoly, průzkum
+a podporu ostatních vojenských jednotek.
 </p>
 </div>
 
 <div class="member-card">
-<h3>Combat Medic</h3>
+<h3>ВДВ | VDV</h3>
 <p>
-Vojenská policie zajišťující pořádek,
-bezpečnost a dodržování pravidel.
+Vzdušně výsadkové síly Ruské federace.
+Samostatná vojenská složka určená především
+pro výsadkové operace a rychlé nasazení.
 </p>
 </div>
 
 <div class="member-card">
-<h3>Training Instructor</h3>
+<h3>Вымпел | Vympel</h3>
 <p>
-Instruktoři odpovědní za výcvik nových členů,
-kurzy a profesionální přípravu.
+Specializovaná jednotka inspirovaná historickou
+jednotkou Vympel. V našem RP představuje
+elitní složku určenou pro zvláštní úkoly.
 </p>
 </div>
 
 <div class="member-card">
-<h3>Special Sniper Team</h3>
+<h3>ВКС | VKS</h3>
 <p>
-Speciální odstřelovací tým určený pro přesnou střelbu,
-průzkum a podporu operací.
+Vzdušně-kosmické síly Ruské federace.
+Zajišťují vojenské letectví, leteckou podporu,
+protivzdušnou a kosmickou obranu.
+</p>
+</div>
+
+<div class="member-card">
+<h3>Military Police</h3>
+<p>
+Vojenská policie odpovídá za udržování pořádku
+a disciplíny v ozbrojených silách. Dohlíží na
+dodržování vojenských předpisů a bezpečnost.
 </p>
 </div>
 
 </div>
-<h2 class="section-title">Co Požadujeme</h2>
+
+
+<!-- POŽADAVKY -->
+
+<h2 class="section-title">Požadavky na Příslušníky</h2>
 
 <div class="members-grid">
 
-    <div class="member-card">
-        <h3>Aktivita</h3>
-        <p>
-            Očekáváme pravidelnou aktivitu na serveru,
-            účast na výcvicích, operacích a akcích FTG.
-        </p>
-    </div>
+<div class="member-card">
+<h3>Aktivita</h3>
+<p>
+Očekáváme pravidelnou účast na vojenských akcích,
+výcvicích, nástupech a dalších aktivitách jednotky.
+</p>
+</div>
 
-    <div class="member-card">
-        <h3>Disciplína</h3>
-        <p>
-            Každý člen musí respektovat velení,
-            pravidla serveru a ostatní členy jednotky.
-        </p>
-    </div>
+<div class="member-card">
+<h3>Disciplína</h3>
+<p>
+Každý příslušník musí respektovat vojenskou hierarchii,
+rozkazy nadřízených a stanovené vojenské předpisy.
+</p>
+</div>
 
-    <div class="member-card">
-        <h3>Funkční Mikrofon</h3>
-        <p>
-            Komunikace je základ úspěšné operace,
-            proto je mikrofon povinný.
-        </p>
-    </div>
+<div class="member-card">
+<h3>Komunikace</h3>
+<p>
+Funkční mikrofon a schopnost komunikovat s ostatními
+příslušníky jsou základními požadavky pro službu.
+</p>
+</div>
 
-    <div class="member-card">
-        <h3>Týmová Spolupráce</h3>
-        <p>
-            FTG funguje jako jeden celek.
-            Schopnost pracovat v týmu je klíčová.
-        </p>
-    </div>
+<div class="member-card">
+<h3>Týmová Spolupráce</h3>
+<p>
+Každý příslušník je součástí většího celku.
+Očekáváme zodpovědnost, spolupráci a respekt vůči ostatním.
+</p>
+</div>
 
 </div>
+
+
+<!-- CO OČEKÁVAT -->
 
 <h2 class="section-title">Co Můžeš Očekávat</h2>
 
 <div class="members-grid">
 
-    <div class="member-card">
-        <h3>Profesionální Vedení</h3>
-        <p>
-            Organizované velení a zkušený tým,
-            který se stará o chod celé jednotky.
-        </p>
-    </div>
+<div class="member-card">
+<h3>Vojenská Hierarchie</h3>
+<p>
+Jasně stanovená hodnostní struktura, velení
+a odpovědnosti. Každý příslušník má své místo
+a povinnosti v rámci armády.
+</p>
+</div>
 
-    <div class="member-card">
-        <h3>Realistické Operace</h3>
-        <p>
-            Patrolování, výsadky, speciální operace,
-            ochrana VIP osob a další vojenské akce.
-        </p>
-    </div>
+<div class="member-card">
+<h3>Vojenský Výcvik</h3>
+<p>
+Základní vojenská příprava, pravidelné výcviky,
+prověřování znalostí a zdokonalování schopností
+jednotlivých příslušníků.
+</p>
+</div>
 
-    <div class="member-card">
-        <h3>Kariérní Růst</h3>
-        <p>
-            Možnost získávat vyšší hodnosti,
-            specializace a velitelské pozice.
-        </p>
-    </div>
+<div class="member-card">
+<h3>Vojenské Operace</h3>
+<p>
+Účast na organizovaných vojenských cvičeních,
+hlídkách, přesunech, ochraně vojenských objektů
+a společných akcích jednotlivých složek.
+</p>
+</div>
 
-    <div class="member-card">
-        <h3>Speciální Jednotky</h3>
-        <p>
-            Ti nejlepší mohou vstoupit do specializovaných jednotek jake ghosts,
-            sniper team nebo dalších elitních složek.
-        </p>
-    </div>
+<div class="member-card">
+<h3>Kariérní Postup</h3>
+<p>
+Možnost postupovat ve vojenských hodnostech,
+získávat nové funkce a ucházet se o velitelské pozice.
+Postup závisí na aktivitě, zkušenostech a přístupu.
+</p>
+</div>
+
+<div class="member-card">
+<h3>Zařazení do Divizí</h3>
+<p>
+Možnost působit v různých vojenských složkách,
+specializovat se na určitou oblast a rozvíjet
+svou kariéru v rámci ozbrojených sil.
+</p>
+</div>
+
+<div class="member-card">
+<h3>Organizovaná Armáda</h3>
+<p>
+Pravidelné nástupy, vojenské ceremonie,
+spolupráce mezi divizemi a fungující velitelská struktura.
+</p>
+</div>
 
 </div>
+
+
+<!-- NÁBOR -->
 
 <h2 class="section-title">Jak se Přidat</h2>
 
 <div class="member-card" style="max-width:900px;margin:auto;text-align:center;">
 
-    <h3>Nábor do FTG</h3>
+<h3>Nábor do Ozbrojených Sil RF</h3>
 
-    <p style="margin-top:15px;line-height:1.8;">
-        Chceš se stát součástí Falcon Tactical Group?
+<p style="margin-top:15px;line-height:1.9;">
 
-        Připoj se na náš Discord server a otevři si náborový ticket.
-        Následně ti budou položeny základní otázky ohledně tvé aktivity,
-        zkušeností a zájmu o vojenský roleplay.
+Chceš se stát součástí Ozbrojených sil Ruské federace?
 
-        Po úspěšném přijetí absolvuješ základní výcvik,
-        kde se naučíš veškeré postupy a pravidla používané v FTG.
+Připoj se na náš Discord server a otevři si náborový ticket.
 
-        Po dokončení výcviku budeš oficiálně zařazen mezi členy
-        a získáš možnost postupovat v hodnostech nebo vstoupit
-        do specializovaných divizí.
-    </p>
+Následně absolvuješ přijímací proces, během kterého
+budou ověřeny základní informace o tvé aktivitě,
+zkušenostech a zájmu o military roleplay.
 
-    <a href="https://discord.gg/ZAjYym7hxC"
-       target="_blank"
-       class="discord-btn">
+Po přijetí tě čeká základní vojenský výcvik,
+seznámení s vojenskými předpisy, hierarchií
+a fungováním jednotlivých divizí.
 
-       Připojit se na Discord
+Po úspěšném dokončení výcviku budeš oficiálně
+zařazen do ozbrojených sil a získáš možnost
+budovat svou vojenskou kariéru.
 
-    </a>
+</p>
+
+<a href="https://discord.gg/X74dQGsMUN"
+target="_blank"
+class="discord-btn">
+Připojit se na Discord
+</a>
 
 </div>
 
 </section>
 
-<section id="cleni" class="page">
 
-<h2 class="section-title">Naši Členi</h2>
+<!-- DIVIZE -->
+
+<section id="divize" class="page">
+
+<h2 class="section-title">Vojenské Divize</h2>
 
 <div class="members-grid">
 
 <div class="member-card">
-<h3>General</h3>
-<p>Ifwik</p>
+<h3>Спецназ | Specnaz</h3>
+<p>
+Jednotky zvláštního určení. Specializovaná složka
+pro náročné vojenské úkoly a podporu ostatních jednotek.
+</p>
 </div>
 
 <div class="member-card">
-<h3>Lieutenant General</h3>
-<p></p>
+<h3>ВДВ | VDV</h3>
+<p>
+Vzdušně výsadkové síly. Samostatná vojenská složka
+zaměřená na výsadkové operace a rychlé nasazení.
+</p>
 </div>
 
 <div class="member-card">
-<h3>Major General</h3>
-<p></p>
+<h3>Вымпел | Vympel</h3>
+<p>
+Elitní specializovaná jednotka inspirovaná historickým
+Vympelem, v rámci RP určená pro zvláštní úkoly.
+</p>
 </div>
 
 <div class="member-card">
-<h3>Colonel</h3>
-<p></p>
+<h3>ВКС | VKS</h3>
+<p>
+Vzdušně-kosmické síly. Vojenské letectví,
+letecká podpora a ochrana vzdušného prostoru.
+</p>
 </div>
 
 <div class="member-card">
-<h3>Lieutenant Colonel</h3>
-<p>Doplň jméno člena</p>
-</div>
-
-<div class="member-card">
-<h3>Major</h3>
-<p>Doplň jméno člena</p>
-</div>
-
-<div class="member-card">
-<h3>Captain</h3>
-<p></p>
-</div>
-
-<div class="member-card">
-<h3>FIrst Lieutenant</h3>
-<p></p>
-</div>
-
-<div class="member-card">
-<h3>Second Lieutenant</h3>
-<p></p>
-</div>
-
-<div class="member-card">
-<h3>Master Sergeant</h3>
-<p></p>
-</div>
-
-<div class="member-card">
-<h3>Staff Sergeant</h3>
-<p></p>
-</div>
-
-<div class="member-card">
-<h3>Sergeant</h3>
-<p>Doplň jméno člena</p>
-</div>
-
-<div class="member-card">
-<h3>Corporal</h3>
-<p>Doplň jméno člena</p>
-</div>
-
-<div class="member-card">
-<h3>Private Fisrt Class</h3>
-<p>Doplň jméno člena</p>
-</div>
-
-<div class="member-card">
-<h3>Private</h3>
-<p>Doplň jméno člena</p>
+<h3>Military Police</h3>
+<p>
+Vojenská policie. Udržování pořádku, disciplíny
+a dodržování vojenských předpisů.
+</p>
 </div>
 
 </div>
 
 </section>
 
+
+<!-- VELENÍ A ČLENOVÉ -->
+
+<section id="cleni" class="page">
+
+<h2 class="section-title">Velení Ozbrojených Sil RF</h2>
+
+
+<!-- NEJVYŠŠÍ VELENÍ -->
+
+<h2 class="section-title">Nejvyšší Velení</h2>
+
+<div class="members-grid">
+
+<div class="member-card">
+<h3>Маршал | Maršál OSRF</h3>
+<p>Ifwik</p>
+</div>
+
+</div>
+
+
+<!-- GENERÁLOVÉ -->
+
+<h2 class="section-title">Generálové</h2>
+
+<div class="members-grid">
+
+<div class="member-card">
+<h3>OF-10 General Armii</h3>
+<p>Volná pozive</p>
+</div>
+
+<div class="member-card">
+<h3>OF-9 General Polkovnik</h3>
+<p>Volná pozice</p>
+</div>
+
+<div class="member-card">
+<h3>OF-8 General Leytenant</h3>
+<p>Volná pozice</p>
+</div>
+
+<div class="member-card">
+<h3>OF-7 General Mayor</h3>
+<p>Volná pozice</p>
+</div>
+
+</div>
+
+
+<!-- INSTITUCE -->
+
+<h2 class="section-title">Vojenské Instituce</h2>
+
+<div class="members-grid">
+
+<div class="member-card">
+<h3>Gen štáb</h3>
+<p>Generální štáb ozbrojených sil</p>
+</div>
+
+
+</div>
+
+
+
+<h2 class="section-title">Starší Důstojníci</h2>
+
+<div class="members-grid">
+
+<div class="member-card">
+<h3>OF-6 Polkovnik</h3>
+<p>Volná pozice</p>
+</div>
+
+<div class="member-card">
+<h3>OF-5 Podpolkovnik</h3>
+<p>Volná pozice</p>
+</div>
+
+<div class="member-card">
+<h3>OF-4 Mayor</h3>
+<p>Volná pozice</p>
+</div>
+
+</div>
+
+
+
+<h2 class="section-title">Mladší Důstojníci</h2>
+
+<div class="members-grid">
+
+<div class="member-card">
+<h3>OF-3 Kapitan</h3>
+<p>Volná pozice</p>
+</div>
+
+<div class="member-card">
+<h3>OF-2 Starshiy Leytenant</h3>
+<p>Volná pozice</p>
+</div>
+
+<div class="member-card">
+<h3>OF-1 Leytenant</h3>
+<p>Volná pozice</p>
+</div>
+
+</div>
+
+
+
+<h2 class="section-title">Praporčíci</h2>
+
+<div class="members-grid">
+
+<div class="member-card">
+<h3>OR-8 Starshiy Praporshchik</h3>
+<p>Volná pozice</p>
+</div>
+
+<div class="member-card">
+<h3>OR-7 Praporshchik</h3>
+<p>Volná pozice</p>
+</div>
+
+</div>
+
+
+<h2 class="section-title">Seržanti</h2>
+
+<div class="members-grid">
+
+<div class="member-card">
+<h3>OR-6 Starshina</h3>
+<p>Volná pozice</p>
+</div>
+
+<div class="member-card">
+<h3>OR-5 Starshiy Serzhant</h3>
+<p>Volná pozice</p>
+</div>
+
+<div class="member-card">
+<h3>OR-4 Serzhant</h3>
+<p>Volná pozice</p>
+</div>
+
+<div class="member-card">
+<h3>OR-3 Mladshiy Serzhant</h3>
+<p>Volná pozice</p>
+</div>
+
+</div>
+
+
+
+<h2 class="section-title">Mužstvo</h2>
+
+<div class="members-grid">
+
+<div class="member-card">
+<h3>OR-2 Yefreytor</h3>
+<p>Volná pozice</p>
+</div>
+
+<div class="member-card">
+<h3>OR-1 Ryadovoy</h3>
+<p>Volná pozice</p>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- FOOTER -->
+
 <footer>
-
-© 2026 Faclon Tactical Group | 
-
+© 2026 Ozbrojené síly Ruské federace 
 </footer>
+
+
+<!-- NAVIGACE -->
 
 <script>
 
-function showPage(pageId){
+function showPage(pageId) {
 
     const pages = document.querySelectorAll('.page');
 
@@ -491,9 +770,16 @@ function showPage(pageId){
     });
 
     document.getElementById(pageId).classList.add('active');
+
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+
 }
 
 </script>
 
 </body>
-</html>
+    </html>
+    
